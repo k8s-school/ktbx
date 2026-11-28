@@ -8,11 +8,23 @@ import (
 	"log/slog"
 	"os"
 
+	"github.com/k8s-school/ktbx/internal"
 	"github.com/k8s-school/ktbx/resources"
 	"github.com/spf13/cobra"
 )
 
-// helmCmd represents the helm command
+// kubectlDefaultVersion follows the default node image of kindDefaultVersion
+// (kind v0.31.0: kindest/node v1.35.0): kubectl supports one minor version of
+// skew with the API server. Bump both together.
+const kubectlDefaultVersion = "v1.35.11"
+
+var kubectlVersion string
+
+type KubectlInstallConfig struct {
+	KubectlVersion string
+}
+
+// kubectlCmd represents the kubectl command
 var kubectlCmd = &cobra.Command{
 	Use:   "kubectl",
 	Short: "Install Kubectl on the client machine",
@@ -20,7 +32,17 @@ var kubectlCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println("Install kubectl")
 
-		_, _, err := ExecCmd(resources.KubectlInstallScript, false)
+		k := KubectlInstallConfig{
+			KubectlVersion: kubectlVersion,
+		}
+
+		script, err := internal.FormatTemplate(resources.KubectlInstallScript, k)
+		if err != nil {
+			slog.Error("Error while formatting kubectl install script", "error", err)
+			os.Exit(1)
+		}
+
+		_, _, err = ExecCmd(script, false)
 		if err != nil {
 			slog.Error("Error while installing kubectl", "error", err)
 			os.Exit(1)
@@ -30,6 +52,8 @@ var kubectlCmd = &cobra.Command{
 
 func init() {
 	installCmd.AddCommand(kubectlCmd)
+
+	kubectlCmd.Flags().StringVar(&kubectlVersion, "kubectl-version", kubectlDefaultVersion, "Kubectl version to install")
 
 	// Here you will define your flags and configuration settings.
 

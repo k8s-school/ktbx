@@ -9,7 +9,7 @@ set -euo pipefail
 
 KTBX_INSTALL_DIR="${KTBX_INSTALL_DIR:-/usr/local/bin}"
 
-KUBECTL_VERSION="v1.30.0"
+KUBECTL_VERSION="{{ .KubectlVersion }}"
 KUBECTL_BIN="$KTBX_INSTALL_DIR/kubectl"
 
 # Detect Operating System and Architecture

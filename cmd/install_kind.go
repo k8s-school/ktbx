@@ -13,6 +13,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// kindDefaultVersion: bump kubectlDefaultVersion (install_kubectl.go) with it.
 const kindDefaultVersion = "v0.31.0"
 
 var kindVersion string
