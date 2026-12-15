@@ -42,7 +42,7 @@ fi
 if [ "$current_version" == "$ARGO_WORKFLOWS_VERSION" ]; then
     echo "WARN: argo client $ARGO_WORKFLOWS_VERSION is already installed"
 else
-    tmp_dir=$(mktemp -d --suffix "-ktbx-argowf")
+    tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/ktbx-argowf.XXXXXX")
     echo "Install Argo-workflow CLI $ARGO_WORKFLOWS_VERSION"
     curl -sSL -o "$tmp_dir"/argo-linux-amd64.gz https://github.com/argoproj/argo-workflows/releases/download/$ARGO_WORKFLOWS_VERSION/argo-linux-amd64.gz
     gunzip "$tmp_dir"/argo-linux-amd64.gz
