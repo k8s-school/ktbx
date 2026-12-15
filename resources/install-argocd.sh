@@ -62,7 +62,7 @@ wait_for_exist() {
 echo "Install ArgoCD Operator $ARGO_OPERATOR_VERSION"
 # Based on https://argocd-operator.readthedocs.io/en/latest/install/olm/#operator-install
 
-tmp_dir=$(mktemp -d --suffix "-ktbx-argocd")
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/ktbx-argocd.XXXXXX")
 
 cat > "$tmp_dir"/subscription.yaml <<SUBSCRIPTION
 apiVersion: operators.coreos.com/v1alpha1

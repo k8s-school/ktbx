@@ -12,7 +12,7 @@ timeout="60"
 
 echo "Install operator-lifecycle-manager $olm_version"
 
-tmp_dir=$(mktemp -d --suffix "-ktbx-olm")
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/ktbx-olm.XXXXXX")
 curl -L https://github.com/operator-framework/operator-lifecycle-manager/releases/download/$olm_version/install.sh -o "$tmp_dir/install.sh"
 chmod +x "$tmp_dir/install.sh"
 "$tmp_dir/install.sh" "$olm_version"

@@ -10,7 +10,7 @@ PROMETHEUS_CHART_VERSION="69.3.0"
 
 NS="monitoring"
 
-TMP_DIR=$(mktemp -d --suffix "-ktbx-prometheus")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/ktbx-prometheus.XXXXXX")
 
 cat > "$TMP_DIR"/values.yaml <<EOF
 prometheus:
