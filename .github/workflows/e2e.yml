@@ -61,9 +61,11 @@ jobs:
         run: |
           kubectl config set-context --current --namespace=argocd
           argocd login --core
-          argocd app create apps --dest-namespace argocd --dest-server https://kubernetes.default.svc \
-            --repo https://github.com/argoproj/argocd-example-apps.git --path apps
-          argocd app sync apps
+          # Pinned: the example repository is not versioned, and its changes broke this job
+          argocd app create guestbook --dest-namespace argocd --dest-server https://kubernetes.default.svc \
+            --repo https://github.com/argoproj/argocd-example-apps.git --path guestbook \
+            --revision 8088f4c0d970abb09e250248cc97e35623447cb5
+          argocd app sync guestbook
       - name: Install argo-workflows
         run: |
           ktbx install argowf

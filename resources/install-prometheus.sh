@@ -29,6 +29,13 @@ prometheus:
               storage: 50Gi
     serviceMonitorSelectorNilUsesHelmValues: false
     podMonitorSelectorNilUsesHelmValues: false
+{{- if .Memory }}
+    resources:
+      requests:
+        memory: "{{ .Memory }}"
+      limits:
+        memory: "{{ .Memory }}"
+{{- end }}
 EOF
 
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts --force-update
