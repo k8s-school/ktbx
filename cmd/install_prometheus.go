@@ -7,9 +7,17 @@ import (
 	"log/slog"
 	"os"
 
+	"github.com/k8s-school/ktbx/internal"
 	"github.com/k8s-school/ktbx/resources"
 	"github.com/spf13/cobra"
 )
+
+var prometheusMemory string
+
+type PrometheusInstallConfig struct {
+	// Memory request and limit of the Prometheus server, empty for none
+	Memory string
+}
 
 // prometheusCmd represents the argocd command
 var prometheusCmd = &cobra.Command{
@@ -20,7 +28,15 @@ var prometheusCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		slog.Info("Install Prometheus")
 
-		_, _, err := ExecCmd(resources.PrometheusInstallScript, false)
+		script, err := internal.FormatTemplate(resources.PrometheusInstallScript, PrometheusInstallConfig{
+			Memory: prometheusMemory,
+		})
+		if err != nil {
+			slog.Error("Error while formatting Prometheus install script", "error", err)
+			os.Exit(1)
+		}
+
+		_, _, err = ExecCmd(script, false)
 		if err != nil {
 			slog.Error("Error while installing Prometheus", "error", err)
 			os.Exit(1)
@@ -30,6 +46,8 @@ var prometheusCmd = &cobra.Command{
 
 func init() {
 	installCmd.AddCommand(prometheusCmd)
+
+	prometheusCmd.Flags().StringVar(&prometheusMemory, "memory", "", "Memory request and limit of the Prometheus server, e.g. 3Gi (default: none)")
 
 	// Here you will define your flags and configuration settings.
 
